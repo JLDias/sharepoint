@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deploy SharePoint - CRUD Geradores de Resíduos</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f8f9fa; }
+        .deploy-container { max-width: 800px; margin: 0 auto; }
+        .step { margin-bottom: 2rem; padding: 1.5rem; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .step-number { display: inline-block; width: 30px; height: 30px; background: #0078d4; color: white; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 10px; font-weight: bold; }
+        .code-block { background: #f8f9fa; padding: 15px; border-radius: 5px; border-left: 4px solid #0078d4; margin: 10px 0; font-family: monospace; }
+        .warning { background: #fff3cd; border: 1px solid #ffeaa7; color: #856404; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .success { background: #d4edda; border: 1px solid #c3e6cb; color: #155724; padding: 15px; border-radius: 5px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="deploy-container">
+        <h1>🚀 Deploy para SharePoint</h1>
+        <p class="lead">Guia completo para fazer deploy da aplicação CRUD Geradores de Resíduos no SharePoint</p>
+        
+        <!-- Passo 1 -->
+        <div class="step">
+            <h3><span class="step-number">1</span> Preparar Arquivos</h3>
+            <p>Copie os seguintes arquivos para uma biblioteca de documentos no SharePoint:</p>
+            <div class="code-block">
+                <strong>Arquivos necessários:</strong><br>
+                • index.html<br>
+                • config-sharepoint-final.js<br>
+                • teste-sharepoint.html (opcional)<br>
+                • teste-conexao-avancado.html (opcional)
+            </div>
+            <div class="warning">
+                <strong>⚠️ Importante:</strong> Certifique-se de que todos os arquivos estão na mesma pasta da biblioteca de documentos.
+            </div>
+        </div>
+        
+        <!-- Passo 2 -->
+        <div class="step">
+            <h3><span class="step-number">2</span> Configurar Lista SharePoint</h3>
+            <p>Crie uma lista no SharePoint com as seguintes colunas:</p>
+            <div class="code-block">
+                <strong>Colunas obrigatórias:</strong><br>
+                • Nome (Single line of text)<br>
+                • Número de PA (Single line of text)<br>
+                • CPF/CNPJ (Single line of text)<br>
+                • CPFCNPJ_LIMPO (Single line of text)<br>
+                • Responsável (Single line of text)<br>
+                • Endereço (Single line of text)<br>
+                • Complemento (Single line of text)<br>
+                • Bairro (Single line of text)<br>
+                • Telefone (Single line of text)<br>
+                • Celular (Single line of text)<br>
+                • Email (Single line of text)<br>
+                • Tipo de Atividade (Single line of text)<br>
+                • Programação de Coleta (Single line of text)<br>
+                • Observação (Multiple lines of text)<br>
+                • Data de Início (Date and Time)<br>
+                • Data Final (Date and Time)<br>
+                • Status (Choice: Ativo, Inativo)<br>
+                • Entidade (Choice: Pública, Privada)
+            </div>
+        </div>
+        
+        <!-- Passo 3 -->
+        <div class="step">
+            <h3><span class="step-number">3</span> Configurar Aplicação</h3>
+            <p>Edite o arquivo <code>config-sharepoint-final.js</code> com suas configurações:</p>
+            <div class="code-block">
+                const SHAREPOINT_CONFIG = {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;siteUrl: 'https://seu-site.sharepoint.com/sites/sua-lista',<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;listName: 'sua_lista',<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;auth: {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;method: 'context' // Para dentro do SharePoint<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                };
+            </div>
+        </div>
+        
+        <!-- Passo 4 -->
+        <div class="step">
+            <h3><span class="step-number">4</span> Criar Página SharePoint</h3>
+            <p>Crie uma nova página no SharePoint e adicione um Web Part:</p>
+            <div class="code-block">
+                1. Vá para o site SharePoint<br>
+                2. Clique em "Editar" na página<br>
+                3. Adicione um Web Part "Script Editor" ou "Embed"<br>
+                4. Cole o conteúdo do index.html<br>
+                5. Salve a página
+            </div>
+        </div>
+        
+        <!-- Passo 5 -->
+        <div class="step">
+            <h3><span class="step-number">5</span> Testar Aplicação</h3>
+            <p>Teste a aplicação para garantir que está funcionando:</p>
+            <div class="code-block">
+                1. Acesse a página criada<br>
+                2. Teste o carregamento de dados<br>
+                3. Teste criar um novo registro<br>
+                4. Teste editar um registro<br>
+                5. Teste excluir um registro
+            </div>
+            <div class="success">
+                <strong>✅ Sucesso:</strong> Se todos os testes passarem, a aplicação está pronta para uso!
+            </div>
+        </div>
+        
+        <!-- Configurações Avançadas -->
+        <div class="step">
+            <h3><span class="step-number">6</span> Configurações Avançadas (Opcional)</h3>
+            <p>Para aplicações externas ou maior controle de permissões:</p>
+            <div class="code-block">
+                <strong>OAuth 2.0:</strong><br>
+                1. Registre aplicação no Azure AD<br>
+                2. Configure permissões SharePoint<br>
+                3. Altere method para 'oauth'<br>
+                4. Adicione clientId, tenantId e clientSecret
+            </div>
+        </div>
+        
+        <!-- Troubleshooting -->
+        <div class="step">
+            <h3><span class="step-number">7</span> Solução de Problemas</h3>
+            <div class="warning">
+                <strong>Problemas comuns:</strong><br>
+                • <strong>Erro 401:</strong> Verifique se está logado no SharePoint<br>
+                • <strong>Erro 404:</strong> Verifique nome da lista e permissões<br>
+                • <strong>Erro CORS:</strong> Use dentro do SharePoint ou configure CORS<br>
+                • <strong>Dados não carregam:</strong> Verifique mapeamento de colunas
+            </div>
+        </div>
+        
+        <!-- Links Úteis -->
+        <div class="step">
+            <h3><span class="step-number">8</span> Links Úteis</h3>
+            <p>Recursos adicionais para deploy e configuração:</p>
+            <ul>
+                <li><a href="teste-sharepoint.html" target="_blank">Teste de Conexão Simples</a></li>
+                <li><a href="teste-conexao-avancado.html" target="_blank">Teste de Conexão Avançado</a></li>
+                <li><a href="https://docs.microsoft.com/en-us/sharepoint/dev/sp-add-ins/sharepoint-add-ins" target="_blank">Documentação SharePoint</a></li>
+                <li><a href="https://portal.azure.com" target="_blank">Portal Azure AD</a></li>
+            </ul>
+        </div>
+        
+        <!-- Footer -->
+        <div class="text-center mt-5">
+            <p class="text-muted">CRUD Geradores de Resíduos - Versão para Deploy SharePoint</p>
+            <a href="index.html" class="btn btn-primary">← Voltar para Aplicação</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste SharePoint</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 4px; overflow-x: auto; }
+    </style>
+    <script src="config-sharepoint.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Teste de Conexão SharePoint</h1>
+        
+        <div id="configuracao" class="status info">
+            <h4>📋 Configuração Atual:</h4>
+            <pre id="config-info"></pre>
+        </div>
+        
+        <div id="teste-botao" class="mb-3">
+            <button class="btn btn-primary" onclick="testarConexao()">
+                🔍 Testar Conexão com SharePoint
+            </button>
+        </div>
+        
+        <div id="resultados"></div>
+        
+        <div class="mt-4">
+            <a href="index.html" class="btn btn-secondary">← Voltar para a Aplicação</a>
+        </div>
+    </div>
+
+    <script>
+        // Mostrar configuração atual
+        function mostrarConfiguracao() {
+            const config = window.SharePointAPI?.config || SHAREPOINT_CONFIG;
+            document.getElementById('config-info').textContent = JSON.stringify({
+                siteUrl: config.siteUrl,
+                listName: config.listName,
+                authMethod: config.auth.method
+            }, null, 2);
+        }
+        
+        // Função auxiliar para adicionar status
+        function adicionarStatus(mensagem, tipo) {
+            const resultadosDiv = document.getElementById('resultados');
+            const statusDiv = document.createElement('div');
+            statusDiv.className = `status ${tipo}`;
+            statusDiv.innerHTML = mensagem;
+            resultadosDiv.appendChild(statusDiv);
+        }
+        
+        // Testar conexão direta com SharePoint REST API
+        async function testarConexao() {
+            const resultadosDiv = document.getElementById('resultados');
+            resultadosDiv.innerHTML = '';
+            
+            try {
+                const config = window.SharePointAPI?.config || SHAREPOINT_CONFIG;
+                const siteUrl = config.siteUrl;
+                const listName = config.listName;
+                
+                adicionarStatus('🔄 Iniciando teste de conexão...', 'info');
+                
+                // Teste 1: Verificar se a lista existe
+                adicionarStatus('1. Verificando se a lista existe...', 'info');
+                
+                const listUrl = `${siteUrl}/_api/web/lists/getbytitle('${listName}')`;
+                const listResponse = await fetch(listUrl, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json;odata=nometadata'
+                    },
+                    credentials: 'include'
+                });
+                
+                if (!listResponse.ok) {
+                    if (listResponse.status === 401) {
+                        throw new Error('Não autorizado - você precisa estar logado no SharePoint');
+                    } else if (listResponse.status === 404) {
+                        throw new Error(`Lista "${listName}" não encontrada`);
+                    } else {
+                        throw new Error(`Erro ${listResponse.status}: ${listResponse.statusText}`);
+                    }
+                }
+                
+                const listData = await listResponse.json();
+                adicionarStatus(`✅ Lista encontrada: "${listData.Title}" (ID: ${listData.Id})`, 'success');
+                
+                // Teste 2: Carregar alguns registros
+                adicionarStatus('2. Carregando registros...', 'info');
+                
+                const itemsUrl = `${siteUrl}/_api/web/lists/getbytitle('${listName}')/items?$top=3&$select=*`;
+                const itemsResponse = await fetch(itemsUrl, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json;odata=nometadata'
+                    },
+                    credentials: 'include'
+                });
+                
+                if (!itemsResponse.ok) {
+                    throw new Error(`Erro ao carregar dados: ${itemsResponse.status} - ${itemsResponse.statusText}`);
+                }
+                
+                const itemsData = await itemsResponse.json();
+                const registros = itemsData.value || [];
+                
+                adicionarStatus(`✅ ${registros.length} registros carregados`, 'success');
+                
+                // Teste 3: Verificar colunas
+                if (registros.length > 0) {
+                    adicionarStatus('3. Analisando estrutura da lista...', 'info');
+                    
+                    const primeiroRegistro = registros[0];
+                    const colunas = Object.keys(primeiroRegistro);
+                    
+                    adicionarStatus(`✅ ${colunas.length} colunas encontradas`, 'success');
+                    
+                    // Mostrar algumas colunas principais
+                    const colunasPrincipais = colunas.slice(0, 10);
+                    adicionarStatus(`📋 Colunas principais: ${colunasPrincipais.join(', ')}`, 'info');
+                    
+                    // Verificar mapeamento
+                    const colunasMapeadas = Object.keys(config.columnMapping);
+                    const colunasEncontradas = colunas.filter(col => colunasMapeadas.includes(col));
+                    const colunasNaoMapeadas = colunasMapeadas.filter(col => !colunas.includes(col));
+                    
+                    if (colunasEncontradas.length > 0) {
+                        adicionarStatus(`✅ ${colunasEncontradas.length} colunas mapeadas corretamente`, 'success');
+                    }
+                    
+                    if (colunasNaoMapeadas.length > 0) {
+                        adicionarStatus(`⚠️ ${colunasNaoMapeadas.length} colunas mapeadas mas não encontradas: ${colunasNaoMapeadas.join(', ')}`, 'warning');
+                    }
+                    
+                    // Mostrar primeiro registro
+                    adicionarStatus('4. Primeiro registro (exemplo):', 'info');
+                    const exemploPreview = JSON.stringify(primeiroRegistro, null, 2);
+                    const preElement = document.createElement('pre');
+                    preElement.textContent = exemploPreview;
+                    preElement.style.maxHeight = '300px';
+                    preElement.style.overflowY = 'auto';
+                    resultadosDiv.appendChild(preElement);
+                }
+                
+                adicionarStatus('🎉 <strong>Teste concluído com sucesso! A conexão está funcionando.</strong>', 'success');
+                
+            } catch (error) {
+                console.error('Erro no teste:', error);
+                adicionarStatus(`❌ Erro: ${error.message}`, 'error');
+                
+                // Sugestões de solução
+                adicionarStatus('<strong>💡 Possíveis soluções:</strong>', 'warning');
+                const solucoes = [
+                    'Abra o SharePoint em outra aba e faça login',
+                    'Verifique se a URL está correta',
+                    'Confirme se a lista existe e você tem permissão',
+                    'Teste acessar a lista diretamente no SharePoint',
+                    'Verifique se não há bloqueio de CORS no navegador'
+                ];
+                
+                const ul = document.createElement('ul');
+                solucoes.forEach(solucao => {
+                    const li = document.createElement('li');
+                    li.textContent = solucao;
+                    ul.appendChild(li);
+                });
+                resultadosDiv.appendChild(ul);
+            }
+        }
+        
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            mostrarConfiguracao();
+        });
+    </script>
+</body>
+</html>

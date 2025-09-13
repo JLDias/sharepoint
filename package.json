@@ -1,0 +1,39 @@
+{
+  "name": "crud-sharepoint",
+  "version": "1.0.0",
+  "description": "Sistema de gerenciamento de cadastros integrado com SharePoint",
+  "main": "src/index.html",
+  "scripts": {
+    "start": "npx http-server src -p 3000 -o",
+    "dev": "npx http-server src -p 3000 -o --cors",
+    "build": "echo 'Build completed - arquivos prontos para produção'",
+    "lint": "echo 'Linting não necessário - JavaScript Vanilla'",
+    "config": "node configurar-sharepoint.js",
+    "test": "echo 'Acesse http://localhost:3000/teste-conexao-avancado.html para testar'",
+    "test-simple": "echo 'Acesse http://localhost:3000/teste-sharepoint.html para teste simples'"
+  },
+  "keywords": [
+    "sharepoint",
+    "crud",
+    "javascript",
+    "vanilla",
+    "html5",
+    "css3",
+    "bootstrap",
+    "imask"
+  ],
+  "author": "Desenvolvedor",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "local"
+  },
+  "bugs": {
+    "url": "local"
+  },
+  "homepage": "src/index.html"
+}
+

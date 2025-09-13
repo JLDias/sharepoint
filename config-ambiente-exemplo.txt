@@ -1,0 +1,25 @@
+# ===== CONFIGURAÇÃO SHAREPOINT =====
+# Copie este arquivo para .env e preencha com suas credenciais
+
+# URL do site SharePoint
+SHAREPOINT_SITE_URL=https://osasco.sharepoint.com/sites/Teste12
+
+# Nome da lista
+SHAREPOINT_LIST_NAME=tabela_Importação
+
+# Configurações OAuth (para produção)
+SHAREPOINT_CLIENT_ID=seu-client-id-aqui
+SHAREPOINT_TENANT_ID=seu-tenant-id-aqui
+SHAREPOINT_CLIENT_SECRET=seu-client-secret-aqui
+
+# Configurações de performance
+SHAREPOINT_PAGE_SIZE=50
+SHAREPOINT_TIMEOUT=30000
+SHAREPOINT_CACHE_TIMEOUT=300
+
+# Configurações de segurança
+SHAREPOINT_RETRY_ATTEMPTS=3
+SHAREPOINT_RETRY_DELAY=1000
+
+# Modo de desenvolvimento (true/false)
+NODE_ENV=development
